@@ -1,0 +1,21 @@
+# Dépendances
+node_modules/
+
+# Build
+dist/
+*.tsbuildinfo
+
+# Environnement / secrets
+.env
+.env.local
+.env.*.local
+
+# Instance LNbits (à installer séparément, voir README)
+lnbits/
+
+# Logs & divers
+*.log
+.DS_Store
+coverage/
+.devin
+
