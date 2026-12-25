@@ -117,7 +117,7 @@ Authorization: Bearer {jwt_token}
 ```
 
 **Notes :**
-- `balance_msat` est en millisecondats (1000 msat = 1 sat)
+- `balance_msat` est en millisatoshis (1000 msat = 1 sat)
 - Pour obtenir le solde en sats : `balance_msat / 1000`
 - `bonus_claimed` indique si le bonus de bienvenue a été crédité (`false` = bonus réclamable via `/api/auth/claim-bonus`)
 
@@ -180,7 +180,7 @@ Authorization: Bearer {jwt_token}
 ```
 
 **Notes :**
-- `balance_msat` : solde en millisecondats
+- `balance_msat` : solde en millisatoshis
 - `balance_sats` : solde en sats (pré-calculé pour faciliter l'affichage)
 - `wallet_id` : identifiant du wallet LNbits
 

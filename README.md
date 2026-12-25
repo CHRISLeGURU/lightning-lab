@@ -35,7 +35,7 @@ BOLT11, soldes en temps réel et conversion fiat. Le tout propulsé par
 - Page `/a-propos` : présentation du projet, architecture des modules,
   comparatif Bitcoin/Lightning, guide de setup local
 - Inscription / connexion (JWT)
-- Solde en sats et millisecondats + équivalent USD (prix spot via mempool.space)
+- Solde en sats et millisatoshis + équivalent USD (prix spot via mempool.space)
 - Génération de factures Lightning (invoice BOLT11 affichée en texte)
 - Paiement de factures BOLT11 externes
 - Interface en français, design system custom (CSS tokens, pas de Tailwind)
