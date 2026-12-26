@@ -1,4 +1,5 @@
-const API_BASE_URL = 'http://127.0.0.1:3000/api';
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:3000/api';
 
 // ---------- Auth ----------
 
@@ -51,8 +52,16 @@ function extractError(error: unknown, fallback: string): string {
   return fallback;
 }
 
+async function fetchApi(path: string, options: RequestInit): Promise<Response> {
+  try {
+    return await fetch(`${API_BASE_URL}${path}`, options);
+  } catch {
+    throw new Error('Impossible de joindre le serveur. Vérifiez que le backend est démarré ou réessayez plus tard.');
+  }
+}
+
 async function post<T>(path: string, body: unknown, fallback: string): Promise<T> {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
+  const response = await fetchApi(path, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
@@ -67,7 +76,7 @@ async function post<T>(path: string, body: unknown, fallback: string): Promise<T
 }
 
 async function get<T>(path: string, token: string, fallback: string): Promise<T> {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
+  const response = await fetchApi(path, {
     headers: { Authorization: `Bearer ${token}` },
   });
 
@@ -133,7 +142,7 @@ export function payInvoice(token: string, bolt11: string): Promise<PayResponse> 
 }
 
 async function postAuthed<T>(path: string, token: string, body: unknown, fallback: string): Promise<T> {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
+  const response = await fetchApi(path, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
