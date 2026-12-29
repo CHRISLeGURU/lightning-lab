@@ -111,6 +111,7 @@ cp .env.example .env
 3. Éditer `.env` avec vos configurations :
 ```env
 PORT=3000
+CORS_ORIGIN=http://localhost:5173
 LNBITS_URL=http://127.0.0.1:5000
 LNBITS_ACL_TOKEN=your_lnbits_acl_token_here
 LNBITS_TREASURY_ADMIN_KEY=your_treasury_wallet_admin_key_here
